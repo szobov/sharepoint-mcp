@@ -32,8 +32,10 @@ SHAREPOINT_CONFIG = {
 GRAPH_API_VERSION = "v1.0"
 GRAPH_BASE_URL = f"https://graph.microsoft.com/{GRAPH_API_VERSION}"
 
-# Token settings
-TOKEN_CACHE_FILE = ".token_cache"
+# Token settings - use absolute path to avoid CWD issues
+TOKEN_CACHE_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".token_cache"
+)
 
 # Document processing settings
 DOCUMENT_PROCESSING = {
